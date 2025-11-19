@@ -45,6 +45,14 @@ setup(
         # Configuration Files (includes RViz config)
         (f'share/{package_name}/config',
             expand(['config/*.yaml', 'config/*.rviz'])),
+        
+        # Scripts
+        (f'share/{package_name}/scripts',
+            expand(['scripts/*.py'])),
+    ],
+    scripts=[
+        'scripts/g1_web_control.py',
+        'scripts/test_arm_control.py',
     ],
     install_requires=['setuptools'],
     zip_safe=True,
