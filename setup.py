@@ -26,8 +26,8 @@ setup(
             'launch/mola_launcher.launch.py',
             'launch/livox_launcher.launch.py',
             'launch/manipulation_launcher.launch.py',
-
             'launch/bringup_launcher.launch.py',
+            'launch/g1_visualization_only.launch.py',
         ]),
 
         # URDF / XML
@@ -42,12 +42,9 @@ setup(
             'description_files/meshes/**/*.STL',
          ])),
 
-        # Configuration Files
+        # Configuration Files (includes RViz config)
         (f'share/{package_name}/config',
-            expand(['config/*.yaml'])),
-
-        # RViz
-        (f'share/{package_name}/rviz', expand(['rviz/*.rviz'])),
+            expand(['config/*.yaml', 'config/*.rviz'])),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
