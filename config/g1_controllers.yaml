@@ -1,0 +1,218 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+    
+    # Joint State Broadcaster
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    
+    # Arm Controllers
+    left_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    
+    right_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    
+    # Waist Controller
+    waist_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    
+    # Leg Position Controllers (for standing stability)
+    leg_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+# Joint State Broadcaster Configuration
+joint_state_broadcaster:
+  ros__parameters:
+    joints:
+      # Left Arm
+      - left_shoulder_pitch_joint
+      - left_shoulder_roll_joint
+      - left_shoulder_yaw_joint
+      - left_elbow_joint
+      - left_wrist_roll_joint
+      - left_wrist_pitch_joint
+      - left_wrist_yaw_joint
+      # Right Arm
+      - right_shoulder_pitch_joint
+      - right_shoulder_roll_joint
+      - right_shoulder_yaw_joint
+      - right_elbow_joint
+      - right_wrist_roll_joint
+      - right_wrist_pitch_joint
+      - right_wrist_yaw_joint
+      # Waist
+      - waist_yaw_joint
+      - waist_roll_joint
+      - waist_pitch_joint
+      # Legs
+      - left_hip_pitch_joint
+      - left_hip_roll_joint
+      - left_hip_yaw_joint
+      - left_knee_joint
+      - left_ankle_pitch_joint
+      - left_ankle_roll_joint
+      - right_hip_pitch_joint
+      - right_hip_roll_joint
+      - right_hip_yaw_joint
+      - right_knee_joint
+      - right_ankle_pitch_joint
+      - right_ankle_roll_joint
+
+# Left Arm Controller Configuration
+left_arm_controller:
+  ros__parameters:
+    joints:
+      - left_shoulder_pitch_joint
+      - left_shoulder_roll_joint
+      - left_shoulder_yaw_joint
+      - left_elbow_joint
+      - left_wrist_roll_joint
+      - left_wrist_pitch_joint
+      - left_wrist_yaw_joint
+    
+    command_interfaces:
+      - position
+    
+    state_interfaces:
+      - position
+      - velocity
+    
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    
+    allow_partial_joints_goal: false
+    allow_integration_in_goal_trajectories: true
+    
+    constraints:
+      stopped_velocity_tolerance: 0.01
+      goal_time: 0.0
+      left_shoulder_pitch_joint:
+        trajectory: 0.05
+        goal: 0.01
+      left_shoulder_roll_joint:
+        trajectory: 0.05
+        goal: 0.01
+      left_shoulder_yaw_joint:
+        trajectory: 0.05
+        goal: 0.01
+      left_elbow_joint:
+        trajectory: 0.05
+        goal: 0.01
+      left_wrist_roll_joint:
+        trajectory: 0.05
+        goal: 0.01
+      left_wrist_pitch_joint:
+        trajectory: 0.05
+        goal: 0.01
+      left_wrist_yaw_joint:
+        trajectory: 0.05
+        goal: 0.01
+
+# Right Arm Controller Configuration
+right_arm_controller:
+  ros__parameters:
+    joints:
+      - right_shoulder_pitch_joint
+      - right_shoulder_roll_joint
+      - right_shoulder_yaw_joint
+      - right_elbow_joint
+      - right_wrist_roll_joint
+      - right_wrist_pitch_joint
+      - right_wrist_yaw_joint
+    
+    command_interfaces:
+      - position
+    
+    state_interfaces:
+      - position
+      - velocity
+    
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    
+    allow_partial_joints_goal: false
+    allow_integration_in_goal_trajectories: true
+    
+    constraints:
+      stopped_velocity_tolerance: 0.01
+      goal_time: 0.0
+      right_shoulder_pitch_joint:
+        trajectory: 0.05
+        goal: 0.01
+      right_shoulder_roll_joint:
+        trajectory: 0.05
+        goal: 0.01
+      right_shoulder_yaw_joint:
+        trajectory: 0.05
+        goal: 0.01
+      right_elbow_joint:
+        trajectory: 0.05
+        goal: 0.01
+      right_wrist_roll_joint:
+        trajectory: 0.05
+        goal: 0.01
+      right_wrist_pitch_joint:
+        trajectory: 0.05
+        goal: 0.01
+      right_wrist_yaw_joint:
+        trajectory: 0.05
+        goal: 0.01
+
+# Waist Controller Configuration
+waist_controller:
+  ros__parameters:
+    joints:
+      - waist_yaw_joint
+      - waist_roll_joint
+      - waist_pitch_joint
+    
+    command_interfaces:
+      - position
+    
+    state_interfaces:
+      - position
+      - velocity
+    
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    
+    allow_partial_joints_goal: false
+    allow_integration_in_goal_trajectories: true
+    
+    constraints:
+      stopped_velocity_tolerance: 0.01
+      goal_time: 0.0
+      waist_yaw_joint:
+        trajectory: 0.05
+        goal: 0.01
+      waist_roll_joint:
+        trajectory: 0.05
+        goal: 0.01
+      waist_pitch_joint:
+        trajectory: 0.05
+        goal: 0.01
+
+# Leg Position Controller (holds legs in standing position)
+leg_position_controller:
+  ros__parameters:
+    joints:
+      - left_hip_pitch_joint
+      - left_hip_roll_joint
+      - left_hip_yaw_joint
+      - left_knee_joint
+      - left_ankle_pitch_joint
+      - left_ankle_roll_joint
+      - right_hip_pitch_joint
+      - right_hip_roll_joint
+      - right_hip_yaw_joint
+      - right_knee_joint
+      - right_ankle_pitch_joint
+      - right_ankle_roll_joint
+    
+    command_interfaces:
+      - position
+    
+    state_interfaces:
+      - position
+      - velocity
