@@ -1184,6 +1184,44 @@
     </plugin>
   </gazebo>
 
+  <!-- Joint Position Controller - holds joints in place -->
+  <gazebo>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_hip_pitch_joint</joint_name>
+      <p_gain>1000</p_gain>
+      <i_gain>100</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_hip_roll_joint</joint_name>
+      <p_gain>1000</p_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_knee_joint</joint_name>
+      <p_gain>1000</p_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_ankle_pitch_joint</joint_name>
+      <p_gain>1000</p_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_hip_pitch_joint</joint_name>
+      <p_gain>1000</p_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_hip_roll_joint</joint_name>
+      <p_gain>1000</p_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_knee_joint</joint_name>
+      <p_gain>1000</p_gain>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_ankle_pitch_joint</joint_name>
+      <p_gain>1000</p_gain>
+    </plugin>
+  </gazebo>
+
   <!-- Friction and contact properties for base link (pelvis) -->
   <gazebo reference="pelvis">
     <mu1>0.8</mu1>
