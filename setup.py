@@ -30,9 +30,9 @@ setup(
             'launch/g1_visualization_only.launch.py',
         ]),
 
-        # URDF / XML
+        # URDF / XML / Xacro
         (f'share/{package_name}/description_files/urdf',
-         expand([ 'description_files/urdf/*.urdf', 'description_files/urdf/*.xacro' ])),
+         expand([ 'description_files/urdf/*.urdf', 'description_files/urdf/*.xacro', 'description_files/urdf/*.urdf.xacro' ])),
         (f'share/{package_name}/description_files/xml',
          expand([ 'description_files/xml/*.xml' ])),
 
