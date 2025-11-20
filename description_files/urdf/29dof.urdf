@@ -1418,17 +1418,220 @@
     </joint>
   </ros2_control>
   
-  <!-- Gazebo ros2_control plugin - TEMPORARILY DISABLED -->
-  <!-- TODO: Fix plugin configuration for Gazebo Harmonic -->
-  <!--
+  <!-- Gazebo joint position controllers (simple approach like Minilift) -->
   <gazebo>
-    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-      <robot_param>robot_description</robot_param>
-      <robot_param_node>g1/robot_state_publisher</robot_param_node>
-      <parameters>/home/sake/linorobot2_ws/src/g1pilot/config/g1_controllers.yaml</parameters>
+    <!-- Left Arm Controllers -->
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_shoulder_pitch_joint</joint_name>
+      <topic>/g1/left_shoulder_pitch/command</topic>
+      <p_gain>100</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_shoulder_roll_joint</joint_name>
+      <topic>/g1/left_shoulder_roll/command</topic>
+      <p_gain>100</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_shoulder_yaw_joint</joint_name>
+      <topic>/g1/left_shoulder_yaw/command</topic>
+      <p_gain>100</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_elbow_joint</joint_name>
+      <topic>/g1/left_elbow/command</topic>
+      <p_gain>100</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_wrist_roll_joint</joint_name>
+      <topic>/g1/left_wrist_roll/command</topic>
+      <p_gain>50</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>5</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_wrist_pitch_joint</joint_name>
+      <topic>/g1/left_wrist_pitch/command</topic>
+      <p_gain>50</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>5</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_wrist_yaw_joint</joint_name>
+      <topic>/g1/left_wrist_yaw/command</topic>
+      <p_gain>50</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>5</d_gain>
+    </plugin>
+    
+    <!-- Right Arm Controllers -->
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_shoulder_pitch_joint</joint_name>
+      <topic>/g1/right_shoulder_pitch/command</topic>
+      <p_gain>100</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_shoulder_roll_joint</joint_name>
+      <topic>/g1/right_shoulder_roll/command</topic>
+      <p_gain>100</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_shoulder_yaw_joint</joint_name>
+      <topic>/g1/right_shoulder_yaw/command</topic>
+      <p_gain>100</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_elbow_joint</joint_name>
+      <topic>/g1/right_elbow/command</topic>
+      <p_gain>100</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_wrist_roll_joint</joint_name>
+      <topic>/g1/right_wrist_roll/command</topic>
+      <p_gain>50</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>5</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_wrist_pitch_joint</joint_name>
+      <topic>/g1/right_wrist_pitch/command</topic>
+      <p_gain>50</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>5</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_wrist_yaw_joint</joint_name>
+      <topic>/g1/right_wrist_yaw/command</topic>
+      <p_gain>50</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>5</d_gain>
+    </plugin>
+    
+    <!-- Waist Controllers -->
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>waist_yaw_joint</joint_name>
+      <topic>/g1/waist_yaw/command</topic>
+      <p_gain>100</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>waist_roll_joint</joint_name>
+      <topic>/g1/waist_roll/command</topic>
+      <p_gain>100</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>waist_pitch_joint</joint_name>
+      <topic>/g1/waist_pitch/command</topic>
+      <p_gain>100</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>10</d_gain>
+    </plugin>
+    
+    <!-- Leg Position Hold Controllers (keep standing) -->
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_hip_pitch_joint</joint_name>
+      <topic>/g1/left_hip_pitch/command</topic>
+      <p_gain>200</p_gain>
+      <i_gain>2</i_gain>
+      <d_gain>20</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_hip_roll_joint</joint_name>
+      <topic>/g1/left_hip_roll/command</topic>
+      <p_gain>200</p_gain>
+      <i_gain>2</i_gain>
+      <d_gain>20</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_knee_joint</joint_name>
+      <topic>/g1/left_knee/command</topic>
+      <p_gain>200</p_gain>
+      <i_gain>2</i_gain>
+      <d_gain>20</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>left_ankle_pitch_joint</joint_name>
+      <topic>/g1/left_ankle_pitch/command</topic>
+      <p_gain>200</p_gain>
+      <i_gain>2</i_gain>
+      <d_gain>20</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_hip_pitch_joint</joint_name>
+      <topic>/g1/right_hip_pitch/command</topic>
+      <p_gain>200</p_gain>
+      <i_gain>2</i_gain>
+      <d_gain>20</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_hip_roll_joint</joint_name>
+      <topic>/g1/right_hip_roll/command</topic>
+      <p_gain>200</p_gain>
+      <i_gain>2</i_gain>
+      <d_gain>20</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_knee_joint</joint_name>
+      <topic>/g1/right_knee/command</topic>
+      <p_gain>200</p_gain>
+      <i_gain>2</i_gain>
+      <d_gain>20</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>right_ankle_pitch_joint</joint_name>
+      <topic>/g1/right_ankle_pitch/command</topic>
+      <p_gain>200</p_gain>
+      <i_gain>2</i_gain>
+      <d_gain>20</d_gain>
+      <initial_position>0.0</initial_position>
     </plugin>
   </gazebo>
-  -->
 
   <!-- Friction and contact properties for base link (pelvis) -->
   <gazebo reference="pelvis">

@@ -53,6 +53,7 @@ setup(
     scripts=[
         'scripts/g1_web_control.py',
         'scripts/test_arm_control.py',
+        'scripts/test_g1_simple_control.py',
     ],
     install_requires=['setuptools'],
     zip_safe=True,
