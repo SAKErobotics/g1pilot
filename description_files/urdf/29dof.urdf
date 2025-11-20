@@ -1418,12 +1418,17 @@
     </joint>
   </ros2_control>
   
-  <!-- Gazebo ros2_control plugin -->
+  <!-- Gazebo ros2_control plugin - TEMPORARILY DISABLED -->
+  <!-- TODO: Fix plugin configuration for Gazebo Harmonic -->
+  <!--
   <gazebo>
-    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-      <parameters>$(find g1pilot)/config/g1_controllers.yaml</parameters>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <robot_param>robot_description</robot_param>
+      <robot_param_node>g1/robot_state_publisher</robot_param_node>
+      <parameters>/home/sake/linorobot2_ws/src/g1pilot/config/g1_controllers.yaml</parameters>
     </plugin>
   </gazebo>
+  -->
 
   <!-- Friction and contact properties for base link (pelvis) -->
   <gazebo reference="pelvis">
